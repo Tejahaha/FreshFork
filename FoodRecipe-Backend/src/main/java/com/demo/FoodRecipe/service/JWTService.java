@@ -7,7 +7,7 @@ import javax.crypto.SecretKey;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-
+import java.util.logging.Logger;
 
 import org.springframework.stereotype.Service;
 
@@ -18,6 +18,7 @@ public class JWTService {
 
     public final String SEC_KEY = "ABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890MKDJSHIEUFBEICBWIEOWDWUU";
     public final SecretKey key = Keys.hmacShaKeyFor(SEC_KEY.getBytes());
+    private static final Logger logger = Logger.getLogger(JWTService.class.getName());
 
     public String generateToken(User user) {
         Map<String, Object> claims = new HashMap<>();
@@ -33,30 +34,31 @@ public class JWTService {
     }
     
 
-    public String validateToken(String token) {
-        try {
-            if (token == null || token.isEmpty()) {
-                return "401"; // Unauthorized
-            }
+public String validateToken(String token) {
+    try {
+        if (token == null || token.isEmpty()) {
+            return "401"; // Unauthorized
+        }
 
-            token = token.trim(); // Trim spaces before parsing
+        token = token.trim(); // Trim spaces before parsing
 
-            Claims claims = Jwts.parserBuilder()
-                    .setSigningKey(key)
-                    .build()
-                    .parseClaimsJws(token)
-                    .getBody();
+        Claims claims = Jwts.parserBuilder()
+                .setSigningKey(key)
+                .build()
+                .parseClaimsJws(token)
+                .getBody();
 
-            Date expiration = claims.getExpiration();
-            if (expiration == null || expiration.before(new Date())) {
-                return "401";
-            }
-
-            return claims.get("email", String.class);
-        } catch (Exception e) {
+        Date expiration = claims.getExpiration();
+        if (expiration == null || expiration.before(new Date())) {
             return "401";
         }
-    }
 
+        // ✅ Return user ID (not email)
+        return String.valueOf(claims.get("id"));
+    } catch (Exception e) {
+        logger.severe("Token validation failed: " + e.getMessage());
+        return "401";
+    }
+}
     
 }

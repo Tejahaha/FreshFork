@@ -17,7 +17,7 @@ const LoginForm = () => {
     setError('');
     
     try {
-      const response = await axios.post('/api/user/signin', { 
+      const response = await axios.post('http://localhost:8080/user/signin', { 
         email, 
         password 
       });
@@ -25,7 +25,7 @@ const LoginForm = () => {
       // Store token or user data if needed
       localStorage.setItem('token', response.data);
       
-      navigate('/recipes');
+      navigate('/recipes/browse');
     } catch (error) {
       setError(error.response?.data || 'Login failed. Please try again.');
     } finally {

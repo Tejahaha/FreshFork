@@ -10,4 +10,6 @@ public class FoodRecipeApplication {
 		SpringApplication.run(FoodRecipeApplication.class, args);
 	}
 
+
+
 }

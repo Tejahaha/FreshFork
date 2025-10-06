@@ -1,40 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  /* Light Mode Variables */
-  --primary: #4CAF50;
-  --primary-dark: #2E7D32;
-  --primary-light: #81C784;
-  --background: #E8F5E9;
-  --card-bg: #FFFFFF;
-  --text-main: #2E2E2E;
-  --text-secondary: #9E9E9E;
-  --accent: #FFEB3B;
-  --border-color: rgba(158, 158, 158, 0.3);
+  --primary: #B08968;
+  --primary-dark: #7F5539;
+  --primary-light: #DDB892;
+  --background: #FFF9F4;
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --text-main: #3E2C22;
+  --text-secondary: #8C6A4B;
+  --accent: #E6CCB2;
+  --border-color: rgba(176, 137, 104, 0.2);
 }
 
-/* Dark Mode Variables */
 .dark-mode {
-  --primary: #81C784;
-  --primary-dark: #4CAF50;
-  --primary-light: #A5D6A7;
-  --background: #121212;
-  --card-bg: #1E1E1E;
-  --text-main: #FFFFFF;
-  --text-secondary: #B0B0B0;
-  --accent: #FBC02D;
-  --border-color: rgba(176, 176, 176, 0.3);
+  --primary: #b88552;
+  --primary-dark: #B08968;
+  --primary-light: #E6CCB2;
+  --background: #47423e;
+  --card-bg: rgba(232, 220, 207, 0.9);
+  --text-main: #3E2C22;
+  --text-secondary: #8C6A4B;
+  --accent: #E6CCB2;
+  --border-color: rgba(176, 137, 104, 0.2);
 }
 
-/* Light Mode is default */
-.light-mode {
-  --primary: #4CAF50;
-  --primary-dark: #2E7D32;
-  --primary-light: #81C784;
-  --background: #E8F5E9;
-  --card-bg: #FFFFFF;
-  --text-main: #2E2E2E;
-  --text-secondary: #9E9E9E;
-  --accent: #FFEB3B;
-  --border-color: rgba(158, 158, 158, 0.3);
+/* Playful Gradients */
+.bg-gradient-primary {
+  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+}
+.bg-gradient-accent {
+  background: linear-gradient(135deg, var(--accent), var(--primary-light));
+}
+
+/* Glassy Card Effect */
+.glassy-card {
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-color);
+  border-radius: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.glassy-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+/* Animated Buttons */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.75rem;
+  font-weight: 500;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+.btn-primary:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px var(--primary-light);
+}
+
+/* Typography Hierarchy */
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  color: var(--text-main);
+}
+h1 { font-size: 2.5rem; font-weight: 700; }
+h2 { font-size: 2rem; font-weight: 600; }
+h3 { font-size: 1.5rem; font-weight: 500; }
+p, span, label {
+  font-family: 'Lora', serif;
+  font-weight: 400;
+  color: var(--text-main);
+}
+small {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* Smooth Focus */
+input, select, textarea {
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-light);
 }

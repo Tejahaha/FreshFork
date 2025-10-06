@@ -19,7 +19,7 @@ const SignupForm = () => {
     setError('');
     
     try {
-      await axios.post('/api/user/signup', { 
+      await axios.post('http://localhost:8080/user/signup', { 
         email, 
         name, 
         password, 

@@ -1,30 +1,26 @@
-import { Routes, Route } from "react-router-dom"
-// import AddRecipeComponent from './MainComponents/AddRecipeComponent'
-// import GetRecipeComponent from './MainComponents/GetRecipeComponent'
-// import SearchRecipesComponent from './MainComponents/SearchRecipesComponent'
-// import UpdateRecipeComponent from './MainComponents/UpdateRecipeComponent'
-// import DeleteRecipeComponent from './MainComponents/DeleteRecipeComponent'
-import RecipeDashboard from './TryComponents/RecipeDashboard'
-import BrowseRecipes from './TryComponents/BrowseRecipes'
-import AddRecipeComponent from './TryComponents/AddRecipeComponent'
-import MyRecipes from './TryComponents/MyRecipes'
-import UpdateRecipeModal from './TryComponents/UpdateRecipeModal'
-import LandingPage from "./LandingPage"
-import LoginForm from "./LoginForm"
-import SignupForm from "./SignupForm"
+import { Routes, Route } from "react-router-dom";
+import LandingPage from "./LandingPage";
+import LoginForm from "./LoginForm";
+import SignupForm from "./SignupForm";
+
+// Import recipe components
+import RecipeWizard from "./components/RecipeWizard/RecipeWizard";
+import RecipeBrowser from "./components/RecipeBrowser/RecipeBrowser";
+import RecipeDetail from "./components/RecipeDetail/RecipeDetail";
+import MyRecipes from "./components/MyRecipes/MyRecipes"; // Import MyRecipes component
 
 export default function AppRoutes() {
   return (
     <Routes>
-        <Route index element={<LandingPage />} />
-        {/* <Route path="/search" element={<SearchRecipesComponent />} />
-        <Route path="/add" element={<AddRecipeComponent />} />
-        <Route path="/get" element={<GetRecipeComponent />} />
-        <Route path="/update" element={<UpdateRecipeComponent />} />
-        <Route path="/delete" element={<DeleteRecipeComponent />} /> */}
-        <Route path="/recipes" element={<RecipeDashboard />} />
-        <Route path="/login" element={<LoginForm />} />
-        <Route path="/signup" element={<SignupForm />} />
+      <Route index element={<LandingPage />} />
+      <Route path="/login" element={<LoginForm />} />
+      <Route path="/signup" element={<SignupForm />} />
+
+      {/* Recipe routes */}
+      <Route path="/recipes/create" element={<RecipeWizard />} />
+      <Route path="/recipes/browse" element={<RecipeBrowser />} />
+      <Route path="/recipe/:id" element={<RecipeDetail />} />
+      <Route path="/recipes/my" element={<MyRecipes />} />
     </Routes>
-  )
+  );
 }

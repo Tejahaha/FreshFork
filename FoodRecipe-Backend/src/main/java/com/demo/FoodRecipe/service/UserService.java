@@ -1,6 +1,9 @@
 package com.demo.FoodRecipe.service;
 
 
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -20,18 +23,32 @@ public class UserService {
     @Autowired
     JWTService JM;
     
+    private String hashPassword(String password) {
+        try {
+            MessageDigest md = MessageDigest.getInstance("SHA-256");
+            byte[] hashedBytes = md.digest(password.getBytes());
+            StringBuilder sb = new StringBuilder();
+            for (byte b : hashedBytes) {
+                sb.append(String.format("%02x", b));
+            }
+            return sb.toString();
+        } catch (NoSuchAlgorithmException e) {
+            throw new RuntimeException("Error hashing password", e);
+        }
+    }
+
     public String addUser(@RequestBody User user) {
+        // Hash the password before saving
+        user.setPassword(hashPassword(user.getPassword()));
         ur.save(user);
         return "User added"; // Return a success message or any othe
     }
 
     public String ValidateUser(@RequestParam("email") String email, @RequestParam("password") String password) {
-        if(ur.validateCredentials(email, password) > 0) {
-            User user = ur.findByEmailAndPassword(email, password);
-            if(user != null) {
-                String token = JM.generateToken(user);
-                return token;
-            }
+        User user = ur.findByEmail(email);
+        if (user != null && user.getPassword().equals(hashPassword(password))) {
+            String token = JM.generateToken(user);
+            return token;
         }
         return "Invalid Credentials";
     }
