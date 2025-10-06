@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import { ThemeContext } from './ThemeContext';
 
 const SignupForm = () => {
   const [email, setEmail] = useState('');
@@ -10,6 +11,7 @@ const SignupForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { theme } = useContext(ThemeContext);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -17,7 +19,7 @@ const SignupForm = () => {
     setError('');
     
     try {
-      await axios.post('http://localhost:8083/user/signup', { 
+      await axios.post('/api/user/signup', { 
         email, 
         name, 
         password, 
@@ -34,20 +36,20 @@ const SignupForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#E8F5E9] flex items-center justify-center px-6 py-16">
+    <div className="min-h-screen bg-background flex items-center justify-center px-6 py-16">
       <div className="w-full max-w-md">
         {/* Logo and Brand */}
         <div className="flex items-center justify-center mb-10">
-          <svg className="h-9 w-9 text-[#4CAF50]" viewBox="0 0 24 24" fill="currentColor">
+          <svg className="h-9 w-9 text-primary" viewBox="0 0 24 24" fill="currentColor">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
           </svg>
-          <span className="ml-2 text-2xl font-bold text-[#4CAF50]">CulinaryCanvas</span>
+          <span className="ml-2 text-2xl font-bold text-primary">CulinaryCanvas</span>
         </div>
 
         {/* Card */}
-        <div className="bg-white rounded-xl shadow-lg overflow-hidden">
+        <div className="bg-card rounded-xl shadow-lg overflow-hidden">
           {/* Header */}
-          <div className="bg-gradient-to-r from-[#4CAF50] to-[#2E7D32] px-8 py-10 text-center">
+          <div className="bg-gradient-to-r from-primary to-primary-dark px-8 py-10 text-center">
             <h2 className="text-2xl font-bold text-white">Join Our Community</h2>
             <p className="text-white opacity-90 mt-3">Create, discover, and share amazing recipes</p>
           </div>
@@ -81,7 +83,7 @@ const SignupForm = () => {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       required
-                      className="pl-10 w-full px-4 py-3 border border-[#9E9E9E]/30 rounded-lg focus:ring-[#4CAF50] focus:border-[#4CAF50]"
+                      className="pl-10 w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary text-text"
                       placeholder="Your email"
                     />
                   </div>
@@ -105,7 +107,7 @@ const SignupForm = () => {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       required
-                      className="pl-10 w-full px-4 py-3 border border-[#9E9E9E]/30 rounded-lg focus:ring-[#4CAF50] focus:border-[#4CAF50]"
+                      className="pl-10 w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary text-text"
                       placeholder="Your name"
                     />
                   </div>
@@ -129,11 +131,11 @@ const SignupForm = () => {
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
                       required
-                      className="pl-10 w-full px-4 py-3 border border-[#9E9E9E]/30 rounded-lg focus:ring-[#4CAF50] focus:border-[#4CAF50]"
+                      className="pl-10 w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary text-text"
                       placeholder="Create a password"
                     />
                   </div>
-                  <p className="mt-1 text-xs text-[#9E9E9E]">Must be at least 8 characters</p>
+                  <p className="mt-1 text-xs text-secondary">Must be at least 8 characters</p>
                 </div>
 
                 {/* Role Field - Styled as a Select */}
@@ -152,7 +154,7 @@ const SignupForm = () => {
                       name="role"
                       value={role}
                       onChange={(e) => setRole(parseInt(e.target.value))}
-                      className="pl-10 w-full px-4 py-3 border border-[#9E9E9E]/30 rounded-lg focus:ring-[#4CAF50] focus:border-[#4CAF50] appearance-none bg-none"
+                      className="pl-10 w-full px-4 py-3 border border-border rounded-lg focus:ring-primary focus:border-primary appearance-none bg-none text-text"
                     >
                       <option value={1}>Home Cook</option>
                       <option value={2}>Professional Chef</option>
@@ -174,12 +176,12 @@ const SignupForm = () => {
                       name="terms"
                       type="checkbox"
                       required
-                      className="h-4 w-4 text-[#4CAF50] focus:ring-[#4CAF50] border-[#9E9E9E]/30 rounded"
+                      className="h-4 w-4 text-primary focus:ring-primary border-border rounded"
                     />
                   </div>
                   <div className="ml-3 text-sm">
-                    <label htmlFor="terms" className="text-[#2E2E2E]">
-                      I agree to the <a href="#" className="text-[#4CAF50] hover:text-[#2E7D32]">Terms of Service</a> and <a href="#" className="text-[#4CAF50] hover:text-[#2E7D32]">Privacy Policy</a>
+                    <label htmlFor="terms" className="text-text">
+                      I agree to the <a href="#" className="text-primary hover:text-primary-dark">Terms of Service</a> and <a href="#" className="text-primary hover:text-primary-dark">Privacy Policy</a>
                     </label>
                   </div>
                 </div>
@@ -189,7 +191,7 @@ const SignupForm = () => {
                   <button
                     type="submit"
                     disabled={isLoading}
-                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-white bg-gradient-to-r from-[#4CAF50] to-[#2E7D32] hover:from-[#43A047] hover:to-[#1B5E20] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4CAF50] transition-all duration-200"
+                    className="w-full flex justify-center py-3 px-4 border border-transparent rounded-lg shadow-md text-white bg-gradient-to-r from-primary to-primary-dark hover:from-primary hover:to-primary-dark focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200"
                   >
                     {isLoading ? (
                       <svg className="animate-spin h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
@@ -206,16 +208,16 @@ const SignupForm = () => {
 
             {/* Divider */}
             <div className="mt-8 flex items-center justify-center">
-              <div className="border-t border-[#9E9E9E]/30 flex-grow mr-3"></div>
-              <span className="text-sm text-[#9E9E9E]">Already have an account?</span>
-              <div className="border-t border-[#9E9E9E]/30 flex-grow ml-3"></div>
+              <div className="border-t border-border flex-grow mr-3"></div>
+              <span className="text-sm text-secondary">Already have an account?</span>
+              <div className="border-t border-border flex-grow ml-3"></div>
             </div>
 
             {/* Login Link */}
             <div className="mt-6">
               <Link
                 to="/login"
-                className="w-full flex justify-center py-3 px-4 border border-[#4CAF50]/30 rounded-lg text-[#4CAF50] bg-white hover:bg-[#E8F5E9] focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#4CAF50] transition-all duration-200"
+                className="w-full flex justify-center py-3 px-4 border border-primary/30 rounded-lg text-primary bg-card hover:bg-background focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-all duration-200"
               >
                 Sign In
               </Link>

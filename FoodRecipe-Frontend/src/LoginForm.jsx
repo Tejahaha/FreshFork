@@ -1,6 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useContext } from 'react';
 import axios from 'axios';
 import { useNavigate, Link } from 'react-router-dom';
+import { ThemeContext } from './ThemeContext';
 
 const LoginForm = () => {
   const [email, setEmail] = useState('');
@@ -8,6 +9,7 @@ const LoginForm = () => {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState('');
   const navigate = useNavigate();
+  const { theme } = useContext(ThemeContext);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -15,7 +17,7 @@ const LoginForm = () => {
     setError('');
     
     try {
-      const response = await axios.post('http://localhost:8083/user/signin', { 
+      const response = await axios.post('/api/user/signin', { 
         email, 
         password 
       });
@@ -23,8 +25,7 @@ const LoginForm = () => {
       // Store token or user data if needed
       localStorage.setItem('token', response.data);
       
-      // Redirect to search page
-      navigate('/recipe');
+      navigate('/recipes');
     } catch (error) {
       setError(error.response?.data || 'Login failed. Please try again.');
     } finally {

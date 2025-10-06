@@ -11,7 +11,7 @@ export default function BrowseRecipes() {
   const fetchRecipes = async () => {
     setLoading(true);
     try {
-      const res = await axios.get("http://localhost:8083/api/recipes/search", {
+      const res = await axios.get("api/recipes/search", {
         params: { ingredient: query },
       });
       setRecipes(res.data);

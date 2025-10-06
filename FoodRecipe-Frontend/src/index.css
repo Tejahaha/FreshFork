@@ -1,1 +1,40 @@
-@import "tailwindcss"
+@import "tailwindcss";
+
+:root {
+  /* Light Mode Variables */
+  --primary: #4CAF50;
+  --primary-dark: #2E7D32;
+  --primary-light: #81C784;
+  --background: #E8F5E9;
+  --card-bg: #FFFFFF;
+  --text-main: #2E2E2E;
+  --text-secondary: #9E9E9E;
+  --accent: #FFEB3B;
+  --border-color: rgba(158, 158, 158, 0.3);
+}
+
+/* Dark Mode Variables */
+.dark-mode {
+  --primary: #81C784;
+  --primary-dark: #4CAF50;
+  --primary-light: #A5D6A7;
+  --background: #121212;
+  --card-bg: #1E1E1E;
+  --text-main: #FFFFFF;
+  --text-secondary: #B0B0B0;
+  --accent: #FBC02D;
+  --border-color: rgba(176, 176, 176, 0.3);
+}
+
+/* Light Mode is default */
+.light-mode {
+  --primary: #4CAF50;
+  --primary-dark: #2E7D32;
+  --primary-light: #81C784;
+  --background: #E8F5E9;
+  --card-bg: #FFFFFF;
+  --text-main: #2E2E2E;
+  --text-secondary: #9E9E9E;
+  --accent: #FFEB3B;
+  --border-color: rgba(158, 158, 158, 0.3);
+}

@@ -15,7 +15,7 @@ export default function UpdateRecipeModal({ recipe, onClose }) {
       ...r,
       ingredients: r.ingredients.split(",").map((i) => i.trim()),
     };
-    await axios.put(`http://localhost:8083/api/recipes/${recipe.id}`, formatted);
+    await axios.put(`/api/recipes/${recipe.id}`, formatted);
     onClose();
   };
 

@@ -9,7 +9,7 @@ export default function MyRecipes() {
   const [editRecipe, setEditRecipe] = useState(null);
 
   const loadMyRecipes = async () => {
-    const all = await axios.get("http://localhost:8083/api/recipes/search");
+    const all = await axios.get("/api/recipes/search");
     const myIds = JSON.parse(localStorage.getItem("myRecipes") || "[]");
     const mine = all.data.filter((r) => myIds.includes(r.id));
     setRecipes(mine);
@@ -17,7 +17,7 @@ export default function MyRecipes() {
 
   const deleteRecipe = async (id) => {
     if (!window.confirm("Delete this recipe?")) return;
-    await axios.delete(`http://localhost:8083/api/recipes/${id}`);
+    await axios.delete(`/api/recipes/${id}`);
     const myIds = JSON.parse(localStorage.getItem("myRecipes") || "[]").filter(
       (rid) => rid !== id
     );

@@ -18,7 +18,7 @@ import com.demo.FoodRecipe.model.Recipe;
 import com.demo.FoodRecipe.service.RecipeService;
 
 @RestController
-@RequestMapping("/api/recipes")
+@RequestMapping("/recipes")
 @CrossOrigin(origins = "*")
 public class RecipeController {
 
