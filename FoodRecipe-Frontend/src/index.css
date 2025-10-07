@@ -1,54 +1,67 @@
 @import "tailwindcss";
 
+/* =========================
+   ELEGANT WHITES & CHARCOALS THEME
+   ========================= */
+
 :root {
-  --primary: #B08968;
-  --primary-dark: #7F5539;
-  --primary-light: #DDB892;
-  --background: #FFF9F4;
-  --card-bg: rgba(255, 255, 255, 0.85);
-  --text-main: #3E2C22;
-  --text-secondary: #8C6A4B;
-  --accent: #E6CCB2;
-  --border-color: rgba(176, 137, 104, 0.2);
+  --primary: #E8DCCF;           /* Soft ivory beige */
+  --primary-dark: #D1BFA3;      /* Muted warm beige */
+  --primary-light: #F7F3EE;     /* Nearly white warm tone */
+  --background: #FFFFFF;        /* Crisp white background */
+  --card-bg: rgba(255, 255, 255, 0.9);
+  --text-main: #2C2C2C;         /* Deep neutral gray */
+  --text-secondary: #6F6F6F;    /* Muted secondary gray */
+  --accent: #F0E4D7;            /* Subtle cream accent */
+  --border-color: rgba(0, 0, 0, 0.05);
 }
 
+/* =========================
+   DARK MODE — LUXURIOUS BLACKS
+   ========================= */
 .dark-mode {
-  --primary: #b88552;
-  --primary-dark: #B08968;
-  --primary-light: #E6CCB2;
-  --background: #47423e;
-  --card-bg: rgba(232, 220, 207, 0.9);
-  --text-main: #3E2C22;
-  --text-secondary: #8C6A4B;
-  --accent: #E6CCB2;
-  --border-color: rgba(176, 137, 104, 0.2);
+  --primary: #4A4036;           /* Dark coffee-brown gray */
+  --primary-dark: #1E1B18;      /* Almost black */
+  --primary-light: #5C5147;     /* Muted mocha highlight */
+  --background: #0E0D0C;        /* Deep black base */
+  --card-bg: rgba(25, 23, 22, 0.85);  /* Slightly transparent for depth */
+  --text-main: #EAEAEA;         /* Soft off-white text */
+  --text-secondary: #B8B1A8;    /* Muted warm gray */
+  --accent: #3A322C;            /* Subtle accent tone */
+  --border-color: rgba(255, 255, 255, 0.08);
 }
 
-/* Playful Gradients */
+/* =========================
+   GRADIENTS (ELEVATED SURFACES)
+   ========================= */
 .bg-gradient-primary {
-  background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+  background: linear-gradient(135deg, var(--primary-light), var(--primary));
 }
 .bg-gradient-accent {
   background: linear-gradient(135deg, var(--accent), var(--primary-light));
 }
 
-/* Glassy Card Effect */
+/* =========================
+   GLASSY & LIFTED EFFECTS
+   ========================= */
 .glassy-card {
   background: var(--card-bg);
-  backdrop-filter: blur(12px);
+  backdrop-filter: blur(16px);
   border: 1px solid var(--border-color);
   border-radius: 1rem;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.06);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 .glassy-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+  transform: translateY(-6px);
+  box-shadow: 0 18px 35px rgba(0, 0, 0, 0.12);
 }
 
-/* Animated Buttons */
+/* =========================
+   BUTTONS (MINIMAL ELEGANCE)
+   ========================= */
 .btn-primary {
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
   color: white;
   padding: 0.75rem 1.5rem;
   border-radius: 0.75rem;
@@ -56,16 +69,18 @@
   transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
 }
 .btn-primary:hover {
-  background: var(--primary-dark);
+  background: linear-gradient(135deg, var(--primary-dark), var(--primary));
   transform: translateY(-2px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
 }
 .btn-primary:focus {
   outline: none;
   box-shadow: 0 0 0 4px var(--primary-light);
 }
 
-/* Typography Hierarchy */
+/* =========================
+   TYPOGRAPHY
+   ========================= */
 h1, h2, h3 {
   font-family: 'Montserrat', sans-serif;
   color: var(--text-main);
@@ -73,6 +88,7 @@ h1, h2, h3 {
 h1 { font-size: 2.5rem; font-weight: 700; }
 h2 { font-size: 2rem; font-weight: 600; }
 h3 { font-size: 1.5rem; font-weight: 500; }
+
 p, span, label {
   font-family: 'Lora', serif;
   font-weight: 400;
@@ -83,9 +99,15 @@ small {
   color: var(--text-secondary);
 }
 
-/* Smooth Focus */
+/* =========================
+   FORM ELEMENTS (SOFT FOCUS)
+   ========================= */
 input, select, textarea {
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  padding: 0.5rem 0.75rem;
 }
 input:focus, select:focus, textarea:focus {
   border-color: var(--primary);
